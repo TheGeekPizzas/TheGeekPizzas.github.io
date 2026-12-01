@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Annoying Site - Safe Version</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="controls">
+    <button id="mute-btn" title="Toggle Sound">🔊</button>
+    <button id="panic-btn">Stop Chaos (Safe Exit)</button>
+  </div>
+
+  <main id="intro-container">
+    <h1>Hi there!</h1>
+    <p class="main-instruction">To get started, HOLD DOWN the space key for 3 seconds.</p>
+    <p class="subtext">(or, on mobile, tap the cat!)</p>
+
+    <div id="cat-wrapper">
+      <img id="cat-trigger" src="cat-cute.jpg" alt="Cute cat" draggable="false">
+    </div>
+  </main>
+
+  <div id="bottom-dock">
+    <div id="fake-downloads"></div>
+    <div id="open-windows-bar"></div>
+  </div>
+
+  <script src="annoying.js"></script>
+</body>
+</html>
