@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flash Player</title>
+  <link id="favicon" rel="icon" type="image/png" href="flash.png">
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+  <div class="flash-player" id="player">
+    <img class="flash-logo" src="media/flash.webp" alt="Adobe Flash Player" draggable="false">
+    <p class="flash-titulo">Click here to play Flash Player</p>
+    <p class="flash-sub">This website can enable Flash Player with the help of Ruffle and view all Flash content</p>
+    <div class="btn-flash">Play Flash Player</div>
+  </div>
+
+  <div id="overlay-error">
+    <p>*** HARDWARE_INTERRUPT_EXCEPTION (0x0000001E) ***</p>
+    <p id="datos-dispositivo"></p>
+    <p id="datos-reales"></p>
+    <p>VIDEO MEMORY DUMP IN PROGRESS... DO NOT TURN OFF YOUR DEVICE.</p>
+  </div>
+
+  <div id="final">
+    <div class="gif-wrapper" oncontextmenu="return false;" ondragstart="return false;">
+      <img id="pug-gif" src="media/yesyouare.gif" alt="Pug" draggable="false">
+      <div class="escudo-gif"></div>
+    </div>
+    <h1>😂 Just kidding!</h1>
+    <p>Neither your screen nor your audio was damaged.</p>
+    <button class="btn-reiniciar" id="btn-restart" type="button">Restart</button>
+  </div>
+
+  <script src="scripts/machine.js"></script>
+  <script src="scripts/brain.js"></script>
+</body>
+</html>
