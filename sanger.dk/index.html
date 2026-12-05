@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>sanger.dk</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* --- BASE UNIVERSAL (IE11 y navegadores antiguos) --- */
+    .contenedor-video {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+    }
+    video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -webkit-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      background-color: #ffffff;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Capa protectora transparente */
+    .escudo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      background: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    /* --- NAVEGADORES MODERNOS Y TELÉFONOS --- */
+    @supports (object-fit: contain) {
+      .contenedor-video {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        height: 100dvh;
+      }
+      video {
+        position: static;
+        -webkit-transform: none;
+        transform: none;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;" onkeydown="var t=event.keyCode||event.which; if(t===123||(event.ctrlKey&&(t===83||t===85||t===80||(event.shiftKey&&(t===73||t===74))))){return false;}">
+
+  <!-- Capa protectora invisible -->
+  <div class="escudo"></div>
+
+  <div class="contenedor-video">
+    <video id="pugVideo" autoplay loop muted playsinline preload="auto" controlsList="nodownload nofullscreen noremoteplayback" disablePictureInPicture>
+      <source src="sanger.mp4" type="video/mp4">
+      Tu navegador no soporta videos HTML5.
+    </video>
+  </div>
+
+  <!-- Enlace al archivo JavaScript del video -->
+  <script src="sanger.js"></script>
+
+</body>
+</html>
