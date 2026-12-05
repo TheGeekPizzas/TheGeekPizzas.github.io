@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Are An Idiot!</title>
+</head>
+<body>
+
+<center><img src="./media/yesyouare.png" alt="You Are An Idiot!" width="1152" height="768"></center>
+<center><h1>When This Timer Stops <br>You Will Know How To Keep An Idiot In Suspense!<br></h1></center>
+
+<center><h1><p id="timer" style="color: red;">Loading timer...</p></h1></center>
+<center><h1>It's Coming!</h1></center>
+
+<center>
+  <audio id="bgAudio" controls="controls" autoplay="autoplay" loop="loop" preload="auto">
+    <source src="https://archive.org/download/aftermath_202509/aftermath.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</center>
+
+<br>
+<center><img src="./media/you-are-an-idiot.gif" alt="You Are An Idiot!"></center>
+
+<script type="text/javascript">
+  var targetTime;
+  var timerInterval;
+
+  function updateTimer() {
+    var currentTime = new Date().getTime();
+    var diff;
+    var label;
+
+    // Antes de las 8:00 PM muestra cuenta regresiva
+    if (currentTime < targetTime) {
+      diff = targetTime - currentTime;
+      label = 'Time Remaining:';
+    } else {
+      // A partir de las 8:00 PM cambia automáticamente a tiempo transcurrido para siempre
+      diff = currentTime - targetTime;
+      label = 'Time Elapsed:';
+    }
+
+    var years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+    diff -= years * (1000 * 60 * 60 * 24 * 365);
+    var months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.44));
+    diff -= months * (1000 * 60 * 60 * 24 * 30.44);
+    var weeks = Math.floor(diff / (1000 * 60 * 60 * 24 * 7));
+    diff -= weeks * (1000 * 60 * 60 * 24 * 7);
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= days * (1000 * 60 * 60 * 24);
+    var hours = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hours * (1000 * 60 * 60);
+    var minutes = Math.floor(diff / (1000 * 60));
+    diff -= minutes * (1000 * 60);
+    var seconds = Math.floor(diff / 1000);
+
+    var timerString = label;
+    if (years > 0) timerString += ' ' + years + ' year' + (years > 1 ? 's,' : ',');
+    if (months > 0) timerString += ' ' + months + ' month' + (months > 1 ? 's,' : ',');
+    if (weeks > 0) timerString += ' ' + weeks + ' week' + (weeks > 1 ? 's,' : ',');
+    if (days > 0) timerString += ' ' + days + ' day' + (days > 1 ? 's,' : ',');
+    if (hours > 0) timerString += ' ' + hours + ' hour' + (hours > 1 ? 's,' : ',');
+    if (minutes > 0) timerString += ' ' + minutes + ' minute' + (minutes > 1 ? 's,' : ',');
+    
+    timerString += ' ' + seconds + ' second' + (seconds !== 1 ? 's' : '');
+
+    document.getElementById('timer').innerText = timerString;
+  }
+
+  function startAudioOnClick() {
+    var audio = document.getElementById('bgAudio');
+    if (audio && audio.paused) {
+      var playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(function() {});
+      }
+    }
+  }
+
+  function startTimer() {
+    // 27 de noviembre de 2026 a las 8:00:00 PM en hora de Perú (-05:00)
+    var targetDate = new Date('2026-11-27T20:00:00-05:00');
+    targetTime = targetDate.getTime();
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  window.onload = startTimer;
+  document.onclick = startAudioOnClick;
+</script>
+
+</body>
+</html>
