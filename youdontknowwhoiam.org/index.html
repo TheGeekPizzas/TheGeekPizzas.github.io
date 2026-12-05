@@ -33,12 +33,12 @@
     var diff;
     var label;
 
-    // Antes de las 8:00 PM muestra cuenta regresiva
+    // Antes de las 2:00 en punto muestra cuenta regresiva
     if (currentTime < targetTime) {
       diff = targetTime - currentTime;
       label = 'Time Remaining:';
     } else {
-      // A partir de las 8:00 PM cambia automáticamente a tiempo transcurrido para siempre
+      // A partir de las 2:00 en punto cambia automáticamente a tiempo transcurrido
       diff = currentTime - targetTime;
       label = 'Time Elapsed:';
     }
@@ -81,8 +81,8 @@
   }
 
   function startTimer() {
-    // 27 de noviembre de 2026 a las 8:00:00 PM en hora de Perú (-05:00)
-    var targetDate = new Date('2026-11-27T20:00:00-05:00');
+    // 5 de diciembre de 2026 a las 2:00:00 (-05:00)
+    var targetDate = new Date('2026-12-05T02:00:00-05:00');
     targetTime = targetDate.getTime();
     updateTimer();
     timerInterval = setInterval(updateTimer, 1000);
