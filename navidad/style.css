@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #143d29 0%, #071911 100%);
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+}
+
+/* Clase para volver invisible el mouse por completo */
+.ocultar-cursor,
+.ocultar-cursor * {
+  cursor: none !important;
+}
+
+#bloqueoJS {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #071911;
+  color: #fbbf24;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  z-index: 99999;
+}
+
+#bloqueoJS p {
+  color: #ffffff;
+  max-width: 400px;
+}
+
+#contenedorPregunta {
+  padding: 20px;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  animation: entradaSuave 0.6s ease-out;
+}
+
+@keyframes entradaSuave {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  margin-bottom: 30px;
+  color: #fbbf24;
+  text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+  line-height: 1.3;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  padding: 15px 32px;
+  font-size: clamp(1.1rem, 4.5vw, 1.25rem);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  touch-action: manipulation;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#btnSi {
+  background-color: #dc2626;
+  color: white;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.5);
+}
+
+#btnSi:active, #btnSi:hover {
+  background-color: #b91c1c;
+  transform: scale(1.06);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.7);
+}
+
+#btnNo {
+  background-color: #334155;
+  color: white;
+}
+
+#btnNo:active, #btnNo:hover {
+  background-color: #1e293b;
+  transform: scale(1.06);
+}
+
+#contenedorVideo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #000000;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: none !important;
+}
+
+#videoJumpscare {
+  height: 100vh;
+  height: 100dvh;
+  width: auto;
+  max-width: 100vw;
+  object-fit: contain;
+  pointer-events: none;
+  cursor: none !important;
+}
+
+.temblor-activo {
+  animation: vibrar 0.12s infinite;
+}
+
+@keyframes vibrar {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, -3px); }
+  100% { transform: translate(2px, 3px); }
+}
+
+#escudoVideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  cursor: none !important;
+}
+
+.copo {
+  position: fixed;
+  top: -15px;
+  color: white;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  animation: caer linear infinite;
+}
+
+@keyframes caer {
+  to { transform: translateY(105dvh); }
+}

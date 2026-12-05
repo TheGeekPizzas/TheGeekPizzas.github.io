@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>¿Quieres celebrar Navidad conmigo? 🎄</title>
+  <link rel="icon" type="image/x-icon" href="navidad.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="navidad.ico">
+  <link rel="stylesheet" href="style.css">
+
+  <noscript>
+    <style>
+      #contenedorPregunta, #contenedorVideo { display: none !important; }
+      #bloqueoJS { display: flex !important; }
+    </style>
+  </noscript>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+  <noscript>
+    <div id="bloqueoJS">
+      <h2>⚠️ JavaScript deshabilitado</h2>
+      <p>Activa JavaScript en tu navegador y recarga la página para ver la invitación. 🎄</p>
+    </div>
+  </noscript>
+
+  <div id="contenedorPregunta">
+    <h1 id="titulo">¿Quieres celebrar Navidad conmigo? 🎄</h1>
+    <div class="botones">
+      <button id="btnSi" type="button">🎁 Sí</button>
+      <button id="btnNo" type="button">❄️ No</button>
+    </div>
+  </div>
+
+  <div id="contenedorVideo">
+    <video
+      id="videoJumpscare"
+      src="jumpscare.mp4"
+      loop
+      playsinline
+      webkit-playsinline
+      x5-playsinline
+      preload="auto"
+      controlsList="nodownload noplaybackrate noremoteplayback"
+      disablePictureInPicture
+      disableRemotePlayback
+    ></video>
+    <div id="escudoVideo"></div>
+  </div>
+
+  <!-- Funciona en Computadoras y Celulares -->
+  <script>
+    (() => {
+      const si = document.getElementById("btnSi");
+      const no = document.getElementById("btnNo");
+      const pregunta = document.getElementById("contenedorPregunta");
+      const cajaVideo = document.getElementById("contenedorVideo");
+      const escudo = document.getElementById("escudoVideo");
+      const vid = document.getElementById("videoJumpscare");
+      let iniciado = false;
+
+      function activarBroma(e) {
+        if (e && e.type === "touchend") {
+          e.preventDefault();
+        }
+        if (iniciado) return;
+        iniciado = true;
+
+        pregunta.style.display = "none";
+        cajaVideo.style.display = "flex";
+        document.title = "Navidad";
+
+        vid.muted = false;
+        vid.volume = 1.0;
+
+        const promesaPlay = vid.play();
+        if (promesaPlay !== undefined) {
+          promesaPlay.catch(() => {
+            vid.muted = true;
+            vid.play();
+          });
+        }
+
+        try {
+          history.pushState(null, null, location.href);
+        } catch (err) {}
+
+        const docEl = document.documentElement;
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        } else if (docEl.msRequestFullscreen) {
+          docEl.msRequestFullscreen();
+        }
+      }
+
+      si.addEventListener("touchend", activarBroma, { passive: false });
+      no.addEventListener("touchend", activarBroma, { passive: false });
+      si.addEventListener("click", activarBroma);
+      no.addEventListener("click", activarBroma);
+
+      function asegurarAudio() {
+        if (vid.muted) {
+          vid.muted = false;
+          vid.volume = 1.0;
+        }
+        if (vid.paused) vid.play();
+      }
+
+      escudo.addEventListener("click", asegurarAudio);
+      escudo.addEventListener("touchstart", asegurarAudio, { passive: true });
+    })();
+  </script>
+
+  <script src="navidad.js"></script>
+</body>
+</html>
