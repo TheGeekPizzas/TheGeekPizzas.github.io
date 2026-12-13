@@ -1,4 +1,4 @@
-/* [Nov 2026] Added to comply with strict browser policies. */
+/* [Dec 2026] Added to comply with strict browser policies. */
 window.addEventListener('DOMContentLoaded', function() {
     var audio = document.getElementById('youare-audio');
     var micon = document.getElementById('youare-micon');
@@ -44,7 +44,7 @@ faudio.addEventListener('timeupdate', function() {
     }
 }
 );
-/* [Nov 2026] End part. */
+/* [Dec 2026] End part. */
 
 function bookmark() {
 	if ((navigator.appName == "Microsoft Internet Explorer") && (parseInt(navigator.appVersion) >= 4)) {
@@ -115,7 +115,7 @@ function playBall() {
     }
 }
 
-/* [Nov 2026] Better code. */
+/* [Dec 2026] Better code. */
 window.onload = function () {
 	flagRun = 1;
 	
@@ -150,4 +150,4 @@ window.onkeydown = function() {
 window.onbeforeunload = function() {
     return "Are you an idiot?";
 };
-/* [Nov 2026] End of amendments. */
+/* [Dec 2026] End of amendments. */
