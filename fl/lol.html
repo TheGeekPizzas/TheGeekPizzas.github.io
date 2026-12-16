@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<link rel="icon" href="ie6.ico" type="image/x-icon">
+<link rel="shortcut icon" href="ie6.ico" type="image/x-icon">
+<title>You are an idiot!</title>
+
+<!-- Load Ruffle from the local ruffle folder -->
+<script src="ruffle/ruffle.js"></script>
+<script>
+window.RufflePlayer = window.RufflePlayer || {};
+window.RufflePlayer.config = {
+	"publicPath": "ruffle/",
+	"autoplay": "on",
+	"unmuteOverlay": "hidden",
+	"letterbox": "off",
+	"contextMenu": "off"
+};
+</script>
+
+<style>
+html, body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #ffffff;
+	overflow-x: hidden;
+	overflow-y: auto;
+	user-select: none;
+}
+
+ruffle-embed, embed {
+	width: 100% !important;
+	height: 101% !important;
+	display: block;
+}
+</style>
+
+<script>
+/*
+ * Based on the 2004 movement algorithm from you.js.
+ * The original had a typo (flagrun vs flagRun); this version
+ * keeps the intended flag behavior working.
+ */
+
+var xOff = 5;
+var yOff = 5;
+var xPos = 400;
+var yPos = -100;
+var flagRun = 1;
+
+function newXlt() {
+    xOff = Math.ceil(0 - 6 * Math.random()) * 5 - 10;
+    window.focus();
+}
+
+function newXrt() {
+    xOff = Math.ceil(7 * Math.random()) * 5 - 10;
+}
+
+function newYup() {
+    yOff = Math.ceil(0 - 6 * Math.random()) * 5 - 10;
+}
+
+function newYdn() {
+    yOff = Math.ceil(7 * Math.random()) * 5 - 10;
+}
+
+function fOff() {
+    flagRun = 0;
+}
+
+function playBall() {
+    xPos += xOff;
+    yPos += yOff;
+
+    if (xPos > screen.width - 360) {
+        newXlt();
+    }
+
+    if (xPos < 0) {
+        newXrt();
+    }
+
+    if (yPos > screen.height - 360) {
+        newYup();
+    }
+
+    if (yPos < 0) {
+        newYdn();
+    }
+
+    if (flagRun === 1) {
+        try {
+            window.moveTo(xPos, yPos);
+        } catch (e) {}
+
+        setTimeout(playBall, 1);
+    }
+}
+
+window.addEventListener("load", function () {
+    flagRun = 1;
+    playBall();
+    try { window.focus(); } catch (e) {}
+});
+
+function openWindow(url) {
+    var aWindow = window.open(
+        url,
+        "_blank",
+        "menubar=no,status=no,toolbar=no,resizable=no,width=357,height=330,titlebar=no,alwaysRaised=yes"
+    );
+    if (aWindow) {
+        try { aWindow.focus(); } catch (e) {}
+    }
+}
+
+function procreate() {
+    for (var i = 0; i < 6; i++) {
+        openWindow("lol.html");
+    }
+}
+
+document.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+}, true);
+
+document.addEventListener("click", function () {
+    procreate();
+}, true);
+
+document.addEventListener("mouseout", function () {
+    try { window.focus(); } catch (e) {}
+}, true);
+
+document.addEventListener("keydown", function (event) {
+    var keyCode = event.keyCode || event.which;
+    var key = event.key ? event.key.toLowerCase() : "";
+    var code = event.code ? event.code.toLowerCase() : "";
+
+    // Silently block Ctrl+S / Cmd+S, F11, F12, and all modifier/DevTools variants
+    if (
+        ((event.ctrlKey || event.metaKey) && (keyCode === 83 || key === "s" || code === "keys")) ||
+        keyCode === 122 || key === "f11" || code === "f11" ||
+        keyCode === 123 || key === "f12" || code === "f12" ||
+        ((event.ctrlKey || event.metaKey) && event.shiftKey && (
+            keyCode === 73 || key === "i" || code === "keyi" ||
+            keyCode === 74 || key === "j" || code === "keyj" ||
+            keyCode === 67 || key === "c" || code === "keyc"
+        )) ||
+        ((event.ctrlKey || event.metaKey) && (keyCode === 85 || key === "u" || code === "keyu"))
+    ) {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+    }
+
+    if (keyCode === 18 || keyCode === 46 || keyCode === 115 || (event.ctrlKey && keyCode === 87) || (event.ctrlKey && keyCode === 115)) {
+        event.preventDefault();
+        alert("You are an idiot!");
+        procreate();
+    }
+}, true);
+</script>
+</head>
+<body translate="no" class="notranslate" onmouseout="window.focus()">
+
+<!-- Standard Flash embed intercepted by local Ruffle -->
+<embed src="youare.swf" quality="high" type="application/x-shockwave-flash" width="100%" height="101%">
+
+</body>
+</html>
