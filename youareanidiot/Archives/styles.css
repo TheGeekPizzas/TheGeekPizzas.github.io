@@ -1,0 +1,131 @@
+:root {
+	color-scheme: only light;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
+	overflow: hidden;
+	background-color: #ffffff;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+html.clicked, body.clicked, .idiot-container.clicked {
+	cursor: default !important;
+}
+		
+.info-container {
+	display: inline-flex;
+	padding: 7px;
+	align-items: top;
+	position: relative;
+	z-index: 25;
+}
+
+.info-container div {
+	margin-left: 7px;
+}
+
+.idiot-container {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
+	background-color: transparent;
+	cursor: pointer;
+}
+
+.idiot-container video {
+	z-index: -100;
+	width: 100%;
+	height: 100%;
+	min-height: 100%;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	-webkit-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.links {
+	display: inline-block;
+}
+
+/* Unified styles for speaker and links */
+.speaker, .link {	
+	cursor: pointer;
+	opacity: 0.85;
+	color: #0000EE;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+/* Size, smooth transition, and drag prevention for the speaker */
+.speaker {
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+	-ms-transition: -ms-transform 0.15s ease, opacity 0.15s ease;
+	transition: transform 0.15s ease, opacity 0.15s ease;
+	-webkit-user-drag: none;
+	-khtml-user-drag: none;
+	-moz-user-drag: none;
+	-o-user-drag: none;
+	user-drag: none;
+}
+
+/* Zoom effect when hovering over the speaker */
+.speaker:hover {
+	-ms-transform: scale(1.12);
+	transform: scale(1.12);
+	opacity: 1;
+}
+
+/* State effects for links (reset to blue on reload/new session) */
+.link,
+.link:visited {
+	color: #0000EE;
+}
+
+.link.visited-link {
+	color: #551A8B !important;
+}
+
+.link:hover {
+	font-weight: bold;
+	opacity: 1;
+}
+
+.link:active {
+	color: #FF0000 !important;
+}
+
+/* Size adjustments on mobile screens */
+@media screen and (max-width: 600px) {
+	.speaker {
+		width: 26px;
+		height: 26px;
+	}
+
+	.link {
+		font-size: 15px;
+	}
+}
+
+/* Dark background only when browser/OS is in dark mode, without inverting element colors */
+@media (prefers-color-scheme: dark) {
+	html, body {
+		background-color: #000000 !important;
+	}
+}
