@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="google" content="notranslate">
+<link rel="icon" href="ie6.ico" type="image/x-icon">
+<link rel="shortcut icon" href="ie6.ico" type="image/x-icon">
+<title>You are an idiot!</title>
+
+<!-- Auto-detect native Flash plugin (Pale Moon / IE10 / IE11); load Ruffle only if missing -->
+<script>
+window.RufflePlayer = window.RufflePlayer || {};
+window.RufflePlayer.config = {
+	"publicPath": "ruffle/",
+	"autoplay": "on",
+	"unmuteOverlay": "hidden",
+	"splashScreen": false,
+	"letterbox": "off",
+	"contextMenu": "off"
+};
+
+(function() {
+	var hasNativeFlash = false;
+	try {
+		if (navigator.plugins && navigator.plugins["Shockwave Flash"]) {
+			hasNativeFlash = true;
+		} else if (window.ActiveXObject) {
+			new ActiveXObject("ShockwaveFlash.ShockwaveFlash");
+			hasNativeFlash = true;
+		}
+	} catch (e) {
+		hasNativeFlash = false;
+	}
+
+	if (!hasNativeFlash) {
+		var ruffleScript = document.createElement("script");
+		ruffleScript.src = "ruffle/ruffle.js";
+		(document.head || document.getElementsByTagName("head")[0]).appendChild(ruffleScript);
+	}
+})();
+</script>
+
+<style>
+html, body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
+	background-color: #ffffff;
+	overflow: hidden;
+	user-select: none;
+	cursor: pointer;
+}
+
+ruffle-embed, embed {
+	width: 100% !important;
+	height: 100% !important;
+	display: block;
+}
+</style>
+
+<script>
+/*
+ * Based on the 2004 movement algorithm from you.js.
+ * The original had a typo (flagrun vs flagRun); this version
+ * keeps the intended flag behavior working.
+ */
+
+var spawnedWindows = [];
+var xOff = 5;
+var yOff = 5;
+var xPos = 400;
+var yPos = -100;
+var flagRun = 1;
+
+function startWindowWatcher() {
+    setInterval(function () {
+        for (var i = spawnedWindows.length - 1; i >= 0; i--) {
+            var win = spawnedWindows[i];
+            try {
+                if (!win || win.closed) {
+                    spawnedWindows.splice(i, 1);
+                    procreate();
+                }
+            } catch (e) {
+                spawnedWindows.splice(i, 1);
+                procreate();
+            }
+        }
+    }, 50);
+}
+
+function newXlt() {
+    xOff = Math.ceil(0 - 6 * Math.random()) * 5 - 10;
+    window.focus();
+}
+
+function newXrt() {
+    xOff = Math.ceil(7 * Math.random()) * 5 - 10;
+}
+
+function newYup() {
+    yOff = Math.ceil(0 - 6 * Math.random()) * 5 - 10;
+}
+
+function newYdn() {
+    yOff = Math.ceil(7 * Math.random()) * 5 - 10;
+}
+
+function fOff() {
+    flagRun = 0;
+}
+
+function playBall() {
+    xPos += xOff;
+    yPos += yOff;
+
+    if (xPos > screen.width - 360) {
+        newXlt();
+    }
+
+    if (xPos < 0) {
+        newXrt();
+    }
+
+    if (yPos > screen.height - 360) {
+        newYup();
+    }
+
+    if (yPos < 0) {
+        newYdn();
+    }
+
+    if (flagRun === 1) {
+        try {
+            window.moveTo(xPos, yPos);
+        } catch (e) {}
+
+        setTimeout(playBall, 1);
+    }
+}
+
+window.addEventListener("load", function () {
+    flagRun = 1;
+    playBall();
+    startWindowWatcher();
+    try { window.focus(); } catch (e) {}
+});
+
+function openWindow(url) {
+    var aWindow = window.open(
+        url,
+        "_blank",
+        "menubar=no,status=no,toolbar=no,resizable=no,width=357,height=330,titlebar=no,alwaysRaised=yes"
+    );
+    if (aWindow) {
+        spawnedWindows.push(aWindow);
+        try { aWindow.focus(); } catch (e) {}
+    }
+    return aWindow;
+}
+
+function procreate() {
+    for (var i = 0; i < 6; i++) {
+        openWindow("lol.html");
+    }
+}
+
+document.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+}, true);
+
+document.addEventListener("click", function () {
+    document.body.style.cursor = "default";
+    procreate();
+}, true);
+
+document.addEventListener("mouseout", function (event) {
+    var ev = event || window.event;
+    var to = ev.relatedTarget || ev.toElement;
+    if (!to) {
+        procreate();
+    }
+}, true);
+
+document.addEventListener("keydown", function (event) {
+    var keyCode = event.keyCode || event.which;
+    var key = event.key ? event.key.toLowerCase() : "";
+    var code = event.code ? event.code.toLowerCase() : "";
+
+    // Silently block F11, F12, and all modifier/DevTools variants
+    if (
+        keyCode === 122 || key === "f11" || code === "f11" ||
+        keyCode === 123 || key === "f12" || code === "f12" ||
+        ((event.ctrlKey || event.metaKey) && event.shiftKey && (
+            keyCode === 73 || key === "i" || code === "keyi" ||
+            keyCode === 74 || key === "j" || code === "keyj" ||
+            keyCode === 67 || key === "c" || code === "keyc"
+        )) ||
+        ((event.ctrlKey || event.metaKey) && (keyCode === 85 || key === "u" || code === "keyu"))
+    ) {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+    }
+
+    // Trigger alert first, then spawn 6 popups
+    if (
+        ((event.ctrlKey || event.metaKey) && (keyCode === 83 || key === "s")) ||
+        keyCode === 18 ||
+        keyCode === 46 ||
+        keyCode === 115 ||
+        (event.ctrlKey && keyCode === 87) ||
+        (event.ctrlKey && keyCode === 115)
+    ) {
+        event.preventDefault();
+        alert("You are an idiot!");
+        procreate();
+    }
+}, true);
+</script>
+</head>
+<body translate="no" class="notranslate">
+
+<!-- Standard Flash embed (native in Pale Moon/IE or intercepted by local Ruffle) -->
+<embed src="Media/youare.swf" quality="high" type="application/x-shockwave-flash" width="100%" height="100%">
+
+</body>
+</html>
