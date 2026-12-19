@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WannaCry Virus Simulator (harmless)</title>
+    <!-- Website favicon -->
+    <link rel="icon" type="image/png" href="pizza.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Trigger button to simulate double-clicking the executable -->
+    <button class="trigger-btn" id="start-btn">RUN WANNACRY.EXE</button>
+
+    <!-- Main Ransomware UI (Hidden initially) -->
+    <div class="wannacry-window" id="virus-window" style="display: none;">
+        <!-- Window header bar -->
+        <div class="header">
+            <span>Wana Decrypt0r 2.0</span>
+            <span class="close-btn" id="close-btn">❌</span>
+        </div>
+        
+        <!-- Split main content area -->
+        <div class="main-content">
+            <!-- Left column: Lock icon and countdown timers -->
+            <div class="left-panel">
+                <div class="lock-icon">🔒</div>
+                
+                <div class="timer-box">
+                    <div class="timer-title">Ooops, your files have been encrypted!</div>
+                    <div class="timer-subtitle">What Happened to My Computer?</div>
+                </div>
+
+                <div class="timer-box">
+                    <div class="timer-title">Payment will be raised on</div>
+                    <div class="countdown" id="raise-timer">02:23:59:59</div>
+                </div>
+
+                <div class="timer-box">
+                    <div class="timer-title">Files will be lost on</div>
+                    <div class="countdown" id="lost-timer">06:23:59:59</div>
+                </div>
+            </div>
+            
+            <!-- Right column: Ransom note text -->
+            <div class="right-panel">
+                <h3>What Happened to My Computer?</h3>
+                <p>Your important files are encrypted. Many of your documents, photos, videos, databases and other files are no longer accessible because they have been encrypted. Maybe you are busy looking for a way to recover your files, but do not waste your time. Nobody can recover your files without our decryption service.</p>
+                
+                <h3>Can I Recover My Files?</h3>
+                <p>Sure. We guarantee that you can recover all your files safely and easily. But you have not so enough time. You can decrypt some files for free. Try now by clicking &lt;Decrypt&gt;. But if you want to decrypt all your files, you need to pay. You only have 3 days to submit the payment. After that the price will be doubled.</p>
+                
+                <h3>How Do I Pay?</h3>
+                <p>Payment is accepted in Bitcoin only. For more information, click &lt;About bitcoin&gt;. Please check the current price of Bitcoin and buy some bitcoins. And send the correct amount to the address specified in this window.</p>
+            </div>
+        </div>
+        
+        <!-- Bottom payment footer section -->
+        <div class="footer-panel">
+            <div class="btc-address-container">
+                <b class="btc-label">Send $300 worth of bitcoin to this address:</b>
+                <span class="btc-code">12t9YDPgwueZ9NyMgw519p7AA8isjr6SMw</span>
+            </div>
+            <div class="button-group">
+                <button class="btn-action" id="check-btn">Check Payment</button>
+                <button class="btn-action btn-decrypt" id="decrypt-btn">Decrypt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Harmless simulation disclaimer (Hidden initially) -->
+    <p class="disclaimer-text" id="disclaimer-text" style="display: none;">
+        Notice: This is a harmless HTML5 simulation on this website. None of your files are encrypted or harmed.
+    </p>
+
+    <script src="cry.js"></script>
+</body>
+</html>
