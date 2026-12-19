@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 98 - Desktop</title>
+  <link id="favicon" rel="icon" type="image/x-icon" href="heart.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Desktop Icons -->
+  <div class="desktop">
+    <div class="icon" ondblclick="openWindow('files-window')" onclick="openWindow('files-window')">
+      <div class="icon-box">💻</div>
+      <span>My Computer</span>
+    </div>
+    <div class="icon" ondblclick="openWindow('files-window')" onclick="openWindow('files-window')">
+      <div class="icon-box">📁</div>
+      <span>My Documents</span>
+    </div>
+    <div class="icon" ondblclick="openWindow('mail-window')" onclick="openWindow('mail-window')">
+      <div class="icon-box">📧</div>
+      <span>Outlook Express</span>
+    </div>
+  </div>
+
+  <!-- My Documents Window (Shows live file overwriting) -->
+  <div id="files-window" class="win98-window draggable" style="top: 40px; left: 560px; width: 380px;">
+    <div class="title-bar">
+      <span>📁 C:\My Documents</span>
+      <div class="title-buttons">
+        <button onclick="closeWindow('files-window')">✕</button>
+      </div>
+    </div>
+    <div class="window-menubar">
+      <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+    </div>
+    <div class="window-body file-explorer" id="file-list">
+      <!-- Populated by secret.js -->
+    </div>
+    <div class="status-bar" id="files-status">6 object(s)</div>
+  </div>
+
+  <!-- Email Client Window -->
+  <div id="mail-window" class="win98-window draggable" style="top: 80px; left: 110px; width: 510px;">
+    <div class="title-bar">
+      <span>📩 ILOVEYOU - Outlook Express</span>
+      <div class="title-buttons">
+        <button onclick="closeWindow('mail-window')">✕</button>
+      </div>
+    </div>
+    <div class="window-menubar">
+      <span>File</span><span>Edit</span><span>View</span><span>Tools</span><span>Message</span><span>Help</span>
+    </div>
+    <div class="window-body">
+      <div class="mail-header">
+        <strong>From:</strong> "Sarah Jenkins" &lt;s.jenkins99@hotmail.com&gt;<br>
+        <strong>Date:</strong> Thursday, May 4, 2000 5:04 AM<br>
+        <strong>To:</strong> Undisclosed-Recipients:;<br>
+        <strong>Subject:</strong> ILOVEYOU
+      </div>
+      <div class="mail-content">
+        <p>kindly check the attached LOVELETTER coming from me.</p>
+        
+        <!-- Fake .vbs Attachment (Hiding .vbs extension like real Win98) -->
+        <div class="attachment-box" ondblclick="triggerWorm()" onclick="triggerWorm()" title="Type: VBScript Script File">
+          <span class="attachment-icon">📜</span>
+          <div>
+            <strong>LOVE-LETTER-FOR-YOU.TXT</strong><br>
+            <small>10.1 KB</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="status-bar" id="mail-status">1 attachment(s) - Double-click to open</div>
+  </div>
+
+  <!-- Outlook Mass-Mailing Progress Window -->
+  <div id="outbox-window" class="win98-window draggable" style="display: none; top: 240px; left: 260px; width: 400px; z-index: 50;">
+    <div class="title-bar">
+      <span>📤 Outlook Express - Sending Messages</span>
+      <div class="title-buttons">
+        <button onclick="closeWindow('outbox-window')">✕</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <span style="font-size: 26px;">📨</span>
+        <div>
+          <strong id="sending-target">Preparing address book...</strong><br>
+          <small id="sending-count">Sending message 0 of 48</small>
+        </div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar" id="outbox-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="btn-win98 start-btn" onclick="openWindow('mail-window')">🪟 Start</button>
+      <div class="taskbar-divider"></div>
+      <button class="btn-win98 task-item" onclick="openWindow('mail-window')">📩 Outlook Express</button>
+      <button class="btn-win98 task-item" onclick="openWindow('files-window')">📁 My Documents</button>
+      <button class="btn-win98 stop-btn" onclick="resetSim()">🔄 Reset System</button>
+    </div>
+    <div class="clock" id="clock">5:04 AM</div>
+  </div>
+
+  <!-- Authentic Windows 98 BSOD -->
+  <div id="bsod">
+    <div class="bsod-header">Windows</div>
+    <p class="bsod-body">
+      A fatal exception 0E has occurred at 0028:C0011E36 in VXD VMM(01) + 00010E36.<br>
+      The current application will be terminated.<br><br>
+      * Press any key or click below to restart your computer.<br>
+      * You will lose any unsaved information in all applications.<br><br>
+      [SIMULATION COMPLETE: On May 4, 2000, the ILOVEYOU worm infected over 45 million Windows PCs in a single day by exploiting hidden file extensions and Outlook address books.]
+    </p>
+    <div class="bsod-footer">
+      Press button to reboot _ &nbsp;&nbsp;
+      <button class="btn-win98" onclick="resetSim()">Reboot PC</button>
+    </div>
+  </div>
+
+  <script src="secret.js"></script>
+</body>
+</html>
